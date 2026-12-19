@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATRIXGRID X | OCTANE DEMONS</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+--bg:#050911;
+--panel:#0c1522;
+--cyan:#00e5ff;
+--gold:#ffbc42;
+--green:#36e6a0;
+--red:#ff5068;
+--muted:#9aafc5;
+--border:#21354b;
+}
+
+body{
+background:var(--bg);
+color:#eef6ff;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 5%;
+background:#080f19;
+border-bottom:1px solid var(--border);
+gap:15px;
+flex-wrap:wrap;
+}
+
+.brand{
+color:var(--cyan);
+font-weight:900;
+letter-spacing:3px;
+font-size:22px;
+}
+
+.team{
+color:var(--gold);
+letter-spacing:3px;
+font-size:13px;
+font-weight:bold;
+}
+
+.hero{
+text-align:center;
+padding:48px 15px 30px;
+background:radial-gradient(ellipse at top,#103047,#050911 75%);
+}
+
+.eyebrow{
+color:var(--cyan);
+font-size:12px;
+letter-spacing:4px;
+}
+
+h1{
+font-size:clamp(42px,8vw,105px);
+font-weight:900;
+letter-spacing:3px;
+margin:12px 0;
+background:linear-gradient(90deg,#fff,#00e5ff,#438aff);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.hero p{
+color:var(--muted);
+font-size:18px;
+}
+
+.tag{
+display:inline-block;
+margin-top:18px;
+border:1px solid var(--cyan);
+border-radius:30px;
+padding:8px 20px;
+color:var(--cyan);
+font-size:12px;
+letter-spacing:2px;
+}
+
+main{
+width:min(1500px,94%);
+margin:auto;
+}
+
+.panel{
+background:linear-gradient(145deg,#101e30,#08111c);
+border:1px solid var(--border);
+border-radius:18px;
+padding:22px;
+box-shadow:0 10px 35px #0004;
+}
+
+h2{
+font-size:18px;
+color:var(--cyan);
+letter-spacing:1.5px;
+margin-bottom:16px;
+}
+
+p{
+color:var(--muted);
+line-height:1.7;
+}
+
+.dashboard{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:18px;
+}
+
+canvas{
+display:block;
+width:100%;
+border-radius:12px;
+background:#050c16;
+}
+
+.status{
+color:var(--green);
+font-size:12px;
+letter-spacing:2px;
+margin-bottom:15px;
+}
+
+.dot{
+display:inline-block;
+width:9px;
+height:9px;
+background:var(--green);
+border-radius:50%;
+box-shadow:0 0 12px var(--green);
+margin-right:7px;
+}
+
+.control{
+margin:19px 0;
+}
+
+label{
+display:flex;
+justify-content:space-between;
+gap:8px;
+font-size:14px;
+color:var(--muted);
+margin-bottom:10px;
+}
+
+.value{
+color:var(--cyan);
+font-weight:bold;
+}
+
+input[type=range]{
+width:100%;
+accent-color:var(--cyan);
+cursor:pointer;
+}
+
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:20px;
+}
+
+button{
+background:#00e5ff12;
+border:1px solid var(--cyan);
+color:var(--cyan);
+border-radius:8px;
+padding:11px 16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:var(--cyan);
+color:#05111a;
+}
+
+.metrics{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:14px;
+margin:20px 0;
+}
+
+.metric{
+padding:18px;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:14px;
+}
+
+.metric small{
+color:var(--muted);
+letter-spacing:1px;
+}
+
+.metric strong{
+display:block;
+font-size:clamp(24px,3vw,38px);
+color:var(--cyan);
+margin:10px 0;
+}
+
+.metric:nth-child(2) strong{color:var(--gold)}
+.metric:nth-child(3) strong{color:var(--green)}
+
+.section{margin:20px 0}
+
+.mathgrid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+
+.formula{
+padding:16px;
+background:#050d17;
+border-left:3px solid var(--cyan);
+border-radius:6px;
+margin:12px 0;
+color:var(--gold);
+font-family:Consolas,monospace;
+font-size:16px;
+line-height:1.7;
+overflow-wrap:anywhere;
+}
+
+.matrix{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:16px;
+margin:20px 0;
+font-family:Consolas,monospace;
+}
+
+.matrix table{
+border-left:3px solid var(--cyan);
+border-right:3px solid var(--cyan);
+border-radius:8px;
+width:auto;
+}
+
+.matrix td{
+padding:9px 15px;
+border:none;
+text-align:center;
+color:var(--gold);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:12px;
+text-align:left;
+border-bottom:1px solid var(--border);
+}
+
+th{color:var(--cyan)}
+
+.legend{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin-top:14px;
+font-size:12px;
+color:var(--muted);
+}
+
+.legend i{
+display:inline-block;
+width:10px;
+height:10px;
+border-radius:50%;
+margin-right:5px;
+}
+
+footer{
+text-align:center;
+padding:30px 15px;
+margin-top:35px;
+border-top:1px solid var(--border);
+color:var(--muted);
+line-height:1.9;
+}
+
+footer strong{color:var(--gold)}
+
+@media(max-width:900px){
+.dashboard,.mathgrid{grid-template-columns:1fr}
+.metrics{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:500px){
+.panel{padding:14px}
+.matrix td{padding:7px}
+th,td{padding:8px;font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">MATRIXGRID X</div>
+<div class="team">OCTANE DEMONS</div>
+</header>
+
+<section class="hero">
+<div class="eyebrow">ENGINEERING MATHEMATICS</div>
+<h1>MATRIXGRID X</h1>
+<p>Intelligent City Traffic Management Simulator</p>
+<div class="tag">UNIT 01 · MATRICES</div>
+</section>
+
+<main>
+
+<section class="dashboard">
+
+<div class="panel">
+<h2>LIVE CITY NETWORK</h2>
+
+<div class="status">
+<span class="dot" id="dot"></span>
+<span id="status">SIMULATION ACTIVE</span>
+</div>
+
+<canvas id="city" width="1000" height="650"></canvas>
+
+<div class="legend">
+<span><i style="background:#36e6a0"></i>Normal</span>
+<span><i style="background:#ffbc42"></i>Moderate</span>
+<span><i style="background:#ff5068"></i>Congested</span>
+<span><i style="background:#00e5ff"></i>Traffic flow</span>
+</div>
+</div>
+
+<div class="panel">
+
+<h2>TRAFFIC CONTROL</h2>
+
+<div class="control">
+<label>North Zone <span class="value" id="v0"></span></label>
+<input type="range" id="q0" min="0" max="300" value="120">
+</div>
+
+<div class="control">
+<label>East Zone <span class="value" id="v1"></span></label>
+<input type="range" id="q1" min="0" max="300" value="90">
+</div>
+
+<div class="control">
+<label>South Zone <span class="value" id="v2"></span></label>
+<input type="range" id="q2" min="0" max="300" value="100">
+</div>
+
+<div class="control">
+<label>West Zone <span class="value" id="v3"></span></label>
+<input type="range" id="q3" min="0" max="300" value="80">
+</div>
+
+<div class="control">
+<label>Signal Capacity <span class="value" id="capVal"></span></label>
+<input type="range" id="capacity"
+min="100" max="1000" step="25" value="500">
+</div>
+
+<p>All traffic rates are measured in vehicles per hour.</p>
+
+<div class="actions">
+<button id="pause">Pause</button>
+<button id="reset">Reset</button>
+<button id="peak">Peak Traffic</button>
+</div>
+
+</div>
+
+</section>
+
+<section class="metrics">
+
+<div class="metric">
+<small>EXTERNAL DEMAND</small>
+<strong id="demand">0</strong>
+<p>Vehicles/hour</p>
+</div>
+
+<div class="metric">
+<small>NETWORK FLOW</small>
+<strong id="total">0</strong>
+<p>Zone traversals/hour</p>
+</div>
+
+<div class="metric">
+<small>CAPACITY LOAD</small>
+<strong id="load">0%</strong>
+<p>Highest zone load</p>
+</div>
+
+<div class="metric">
+<small>NETWORK STATUS</small>
+<strong id="condition">NORMAL</strong>
+<p>Traffic condition</p>
+</div>
+
+</section>
+
+<section class="mathgrid section">
+
+<div class="panel">
+
+<h2>TRAFFIC TRANSITION MATRIX</h2>
+
+<p>
+Each column represents the fraction of traffic
+transferred from one zone to another.
+The remaining fraction exits the network.
+</p>
+
+<div class="matrix">
+<strong>T =</strong>
+
+<table>
+<tr><td>0</td><td>0.2</td><td>0.1</td><td>0.1</td></tr>
+<tr><td>0.2</td><td>0</td><td>0.2</td><td>0.1</td></tr>
+<tr><td>0.1</td><td>0.2</td><td>0</td><td>0.2</td></tr>
+<tr><td>0.1</td><td>0.1</td><td>0.2</td><td>0</td></tr>
+</table>
+
+</div>
+
+<div class="formula">
+x = b + Tx
+</div>
+
+<div class="formula">
+(I − T)x = b
+</div>
+
+<p>
+b = External traffic demand<br>
+x = Total traffic entering each zone<br>
+T = Transition matrix<br>
+I = Identity matrix
+</p>
+
+</div>
+
+<div class="panel">
+
+<h2>GAUSSIAN ELIMINATION</h2>
+
+<p>
+The simulator solves the simultaneous linear
+equations using Gaussian elimination with
+partial pivoting.
+</p>
+
+<div class="formula" id="equations"></div>
+
+<div class="formula" id="solution"></div>
+
+</div>
+
+</section>
+
+<section class="panel section">
+
+<h2>ZONE-WISE TRAFFIC ANALYSIS</h2>
+
+<canvas id="chart" width="1000" height="400"></canvas>
+
+</section>
+
+<section class="panel section">
+
+<h2>DETERMINANT & EIGENVALUE ANALYSIS</h2>
+
+<div class="mathgrid">
+
+<div>
+
+<div class="formula" id="det"></div>
+
+<p>
+A non-zero determinant of I − T guarantees
+a unique solution for the traffic-flow equations.
+</p>
+
+</div>
+
+<div>
+
+<div class="formula" id="eigen"></div>
+
+<p>
+The spectral radius of T measures the convergence
+of repeated traffic redistribution. A value below
+1 indicates convergence for this model.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="panel section">
+
+<h2>UNIT 1 — MATHEMATICAL APPLICATIONS</h2>
+
+<table>
+
+<tr>
+<th>Matrix concept</th>
+<th>Application</th>
+</tr>
+
+<tr>
+<td>Matrix addition</td>
+<td>Combining traffic demand</td>
+</tr>
+
+<tr>
+<td>Matrix multiplication</td>
+<td>Traffic redistribution</td>
+</tr>
+
+<tr>
+<td>Determinants</td>
+<td>Checking solution uniqueness</td>
+</tr>
+
+<tr>
+<td>Inverse matrices</td>
+<td>Solving traffic-flow equations</td>
+</tr>
+
+<tr>
+<td>Gaussian elimination</td>
+<td>Computing zone traffic</td>
+</tr>
+
+<tr>
+<td>Eigenvalues</td>
+<td>Redistribution convergence</td>
+</tr>
+
+<tr>
+<td>Linear systems</td>
+<td>Network traffic balance</td>
+</tr>
+
+</table>
+
+</section>
+
+</main>
+
+<footer>
+<strong>OCTANE DEMONS</strong><br>
+MATRIXGRID X — Intelligent Traffic Management<br>
+U23MA102 · Calculus for Engineers<br>
+Nehru Institute of Technology<br>
+B.Tech Information Technology<br>
+Designed & Developed by Sabarish P
+</footer>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+const T=[
+[0,.2,.1,.1],
+[.2,0,.2,.1],
+[.1,.2,0,.2],
+[.1,.1,.2,0]
+];
+
+const A=T.map((row,i)=>
+row.map((v,j)=>(i===j?1:0)-v)
+);
+
+const names=["North","East","South","West"];
+
+const colors=[
+"#00e5ff","#438aff","#ffbc42","#36e6a0"
+];
+
+let running=true;
+let phase=0;
+let previous=0;
+
+let model={
+b:[120,90,100,80],
+x:[0,0,0,0],
+capacity:500
+};
+
+function solve(matrix,b){
+
+const n=b.length;
+
+const m=matrix.map((row,i)=>[
+...row,b[i]
+]);
+
+let determinant=1;
+
+for(let i=0;i<n;i++){
+
+let pivot=i;
+
+for(let j=i+1;j<n;j++){
+if(Math.abs(m[j][i])>
+Math.abs(m[pivot][i]))pivot=j;
+}
+
+if(Math.abs(m[pivot][i])<1e-10)
+throw Error("Singular matrix");
+
+if(pivot!==i){
+[m[i],m[pivot]]=[m[pivot],m[i]];
+determinant*=-1;
+}
+
+determinant*=m[i][i];
+
+const divisor=m[i][i];
+
+for(let k=i;k<=n;k++)
+m[i][k]/=divisor;
+
+for(let j=0;j<n;j++){
+
+if(j===i)continue;
+
+const factor=m[j][i];
+
+for(let k=i;k<=n;k++)
+m[j][k]-=factor*m[i][k];
+
+}
+
+}
+
+return{
+x:m.map(row=>row[n]),
+determinant
+};
+
+}
+
+function eigenvalues(matrix){
+
+let v=[1,1,1,1];
+
+for(let iter=0;iter<100;iter++){
+
+const w=matrix.map(row=>
+row.reduce((s,a,j)=>s+a*v[j],0)
+);
+
+const norm=Math.max(...w.map(Math.abs));
+
+v=w.map(x=>x/norm);
+
+}
+
+const w=matrix.map(row=>
+row.reduce((s,a,j)=>s+a*v[j],0)
+);
+
+return v.reduce((s,x,i)=>s+x*w[i],0)/
+v.reduce((s,x)=>s+x*x,0);
+
+}
+
+function calculate(){
+
+const b=names.map((_,i)=>
+Number($("q"+i).value)
+);
+
+const capacity=Number($("capacity").value);
+
+const result=solve(A,b);
+
+const x=result.x;
+
+model={b,x,capacity};
+
+b.forEach((v,i)=>{
+$("v"+i).textContent=v;
+});
+
+$("capVal").textContent=capacity;
+
+const demand=b.reduce((a,b)=>a+b,0);
+const total=x.reduce((a,b)=>a+b,0);
+
+const load=Math.max(...x)/capacity*100;
+
+$("demand").textContent=demand.toFixed(0);
+$("total").textContent=total.toFixed(1);
+$("load").textContent=load.toFixed(1)+"%";
+
+const status=load>=100?"CONGESTED":
+load>=70?"MODERATE":"NORMAL";
+
+$("condition").textContent=status;
+
+$("condition").style.color=
+load>=100?"#ff5068":
+load>=70?"#ffbc42":"#36e6a0";
+
+$("equations").innerHTML=
+`x₁ − 0.2x₂ − 0.1x₃ − 0.1x₄ = ${b[0]}<br>
+−0.2x₁ + x₂ − 0.2x₃ − 0.1x₄ = ${b[1]}<br>
+−0.1x₁ − 0.2x₂ + x₃ − 0.2x₄ = ${b[2]}<br>
+−0.1x₁ − 0.1x₂ − 0.2x₃ + x₄ = ${b[3]}`;
+
+$("solution").innerHTML=
+x.map((v,i)=>
+`x${i+1} = ${v.toFixed(2)} veh/h`
+).join("<br>");
+
+$("det").textContent=
+"det(I − T) = "+result.determinant.toFixed(4);
+
+$("eigen").textContent=
+"Spectral radius ρ(T) ≈ "+
+eigenvalues(T).toFixed(4);
+
+drawChart();
+
+}
+
+const canvas=$("city");
+const ctx=canvas.getContext("2d");
+
+const nodes=[
+{x:500,y:125},
+{x:820,y:325},
+{x:500,y:520},
+{x:180,y:325}
+];
+
+function zoneColor(i){
+
+const ratio=model.x[i]/model.capacity;
+
+return ratio>=1?"#ff5068":
+ratio>=.7?"#ffbc42":"#36e6a0";
+
+}
+
+function line(x1,y1,x2,y2,color,width){
+
+ctx.beginPath();
+ctx.moveTo(x1,y1);
+ctx.lineTo(x2,y2);
+ctx.strokeStyle=color;
+ctx.lineWidth=width;
+ctx.stroke();
+
+}
+
+function text(str,x,y,size,color){
+
+ctx.font=`bold ${size}px Arial`;
+ctx.fillStyle=color;
+ctx.textAlign="center";
+ctx.fillText(str,x,y);
+
+}
+
+function road(a,b,color){
+
+line(a.x,a.y,b.x,b.y,"#1b2d40",28);
+line(a.x,a.y,b.x,b.y,"#101b29",20);
+
+ctx.setLineDash([9,10]);
+line(a.x,a.y,b.x,b.y,color,2);
+ctx.setLineDash([]);
+
+}
+
+function vehicle(a,b,t,color){
+
+const x=a.x+(b.x-a.x)*t;
+const y=a.y+(b.y-a.y)*t;
+
+ctx.save();
+ctx.translate(x,y);
+ctx.rotate(Math.atan2(b.y-a.y,b.x-a.x));
+
+ctx.fillStyle=color;
+ctx.shadowColor=color;
+ctx.shadowBlur=9;
+ctx.fillRect(-6,-3,12,6);
+
+ctx.restore();
+
+}
+
+function drawCity(){
+
+ctx.fillStyle="#050c16";
+ctx.fillRect(0,0,1000,650);
+
+ctx.strokeStyle="#14283a";
+ctx.lineWidth=1;
+
+for(let x=0;x<1000;x+=30){
+ctx.beginPath();
+ctx.moveTo(x,0);
+ctx.lineTo(x,650);
+ctx.stroke();
+}
+
+for(let y=0;y<650;y+=30){
+ctx.beginPath();
+ctx.moveTo(0,y);
+ctx.lineTo(1000,y);
+ctx.stroke();
+}
+
+for(let i=0;i<4;i++){
+
+const a=nodes[i];
+
+for(let j=0;j<4;j++){
+
+if(T[j][i]===0)continue;
+
+const b=nodes[j];
+
+road(a,b,"#3b7189");
+
+const count=Math.min(12,
+Math.ceil(model.x[i]*T[j][i]/15));
+
+for(let k=0;k<count;k++){
+
+const t=(phase*.16+k/Math.max(count,1))%1;
+
+vehicle(a,b,t,colors[i]);
+
+}
+
+}
+
+}
+
+for(let i=0;i<4;i++){
+
+const n=nodes[i];
+const color=zoneColor(i);
+
+ctx.beginPath();
+ctx.arc(n.x,n.y,46,0,Math.PI*2);
+ctx.fillStyle="#0a1828";
+ctx.fill();
+
+ctx.strokeStyle=color;
+ctx.lineWidth=4;
+ctx.shadowColor=color;
+ctx.shadowBlur=15;
+ctx.stroke();
+ctx.shadowBlur=0;
+
+text(String(i+1),n.x,n.y+8,26,color);
+
+const labelY=i===0?n.y-62:
+i===2?n.y+68:n.y+68;
+
+text(names[i].toUpperCase()+" ZONE",
+n.x,labelY,19,"#eaf6ff");
+
+text(model.x[i].toFixed(1)+" veh/h",
+n.x,labelY+23,15,color);
+
+}
+
+text("MATRIX NETWORK CONTROL",500,35,17,"#00e5ff");
+
+}
+
+function drawChart(){
+
+const c=$("chart");
+const g=c.getContext("2d");
+
+const W=c.width,H=c.height;
+
+g.fillStyle="#050c16";
+g.fillRect(0,0,W,H);
+
+const left=90,right=35,top=40,bottom=65;
+
+const pw=W-left-right;
+const ph=H-top-bottom;
+
+const max=Math.max(
+model.capacity,...model.x,1
+)*1.15;
+
+g.font="16px Arial";
+
+for(let i=0;i<=5;i++){
+
+const y=top+ph-ph*i/5;
+
+g.strokeStyle="#23394d";
+g.beginPath();
+g.moveTo(left,y);
+g.lineTo(W-right,y);
+g.stroke();
+
+g.fillStyle="#9aafc5";
+g.textAlign="right";
+g.fillText((max*i/5).toFixed(0),left-10,y+5);
+
+}
+
+for(let i=0;i<4;i++){
+
+const x=left+pw*(i+.5)/4;
+const bw=pw/8;
+const h=model.x[i]/max*ph;
+const y=top+ph-h;
+
+g.fillStyle=zoneColor(i);
+g.fillRect(x-bw/2,y,bw,h);
+
+g.textAlign="center";
+g.fillStyle="#ffffff";
+g.fillText(model.x[i].toFixed(1),x,y-10);
+
+g.fillStyle="#9aafc5";
+g.fillText(names[i],x,H-30);
+
+}
+
+const cy=top+ph-model.capacity/max*ph;
+
+g.setLineDash([8,6]);
+g.strokeStyle="#ff5068";
+g.lineWidth=2;
+
+g.beginPath();
+g.moveTo(left,cy);
+g.lineTo(W-right,cy);
+g.stroke();
+
+g.setLineDash([]);
+
+g.fillStyle="#ff5068";
+g.textAlign="right";
+g.fillText("Capacity limit",W-right,cy-8);
+
+g.fillStyle="#00e5ff";
+g.textAlign="left";
+g.fillText("Vehicles/hour",15,22);
+
+}
+
+function animate(t){
+
+const dt=previous?
+Math.min((t-previous)/1000,.05):0;
+
+previous=t;
+
+if(running)phase+=dt;
+
+drawCity();
+
+requestAnimationFrame(animate);
+
+}
+
+document.querySelectorAll("input")
+.forEach(input=>
+input.addEventListener("input",calculate)
+);
+
+$("pause").onclick=()=>{
+
+running=!running;
+
+$("pause").textContent=running?"Pause":"Resume";
+
+$("status").textContent=running?
+"SIMULATION ACTIVE":"SIMULATION PAUSED";
+
+$("dot").style.background=running?
+"#36e6a0":"#ffbc42";
+
+};
+
+$("reset").onclick=()=>{
+
+[120,90,100,80].forEach((v,i)=>{
+$("q"+i).value=v;
+});
+
+$("capacity").value=500;
+
+phase=0;
+running=true;
+
+$("pause").textContent="Pause";
+$("status").textContent="SIMULATION ACTIVE";
+$("dot").style.background="#36e6a0";
+
+calculate();
+
+};
+
+$("peak").onclick=()=>{
+
+[300,280,260,290].forEach((v,i)=>{
+$("q"+i).value=v;
+});
+
+$("capacity").value=300;
+
+calculate();
+
+};
+
+calculate();
+requestAnimationFrame(animate);
+
+</script>
+
+</body>
+</html>
